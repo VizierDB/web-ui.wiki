@@ -70,7 +70,7 @@ $> pip install -r requirements.txt
 $> pip install -e .
 ```
 
-Instructions on configuring Vizier-API can be found [here](https://github.com/VizierDB/web-api-async/blob/master/doc/configuration.md).  Configuration is done through environment variables, so the easiest thing to do is create a launcher script such as the one below.  See below if you want to put your development server behind a proxy.
+Instructions on configuring Vizier-API can be found [here](https://github.com/VizierDB/web-api-async/blob/master/doc/configuration.md).  Configuration is done through environment variables, so the easiest thing to do is create a launcher script such as the one below.  This will need some massaging if you want to put your development server behind a proxy.
 ```
 #!/bin/bash
 
