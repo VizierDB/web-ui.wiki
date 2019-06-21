@@ -20,7 +20,7 @@ See instructions [here](https://www.scala-sbt.org/download.html).  The following
 ```
 $> apt install scala
 $> if [ ! -d /opt ] ; then sudo mkdir /opt; fi
-$> curl -O https://piccolo.link/sbt-1.2.8.tgz 
+$> curl -OL https://piccolo.link/sbt-1.2.8.tgz 
 $> sudo tar -zxvf -C /opt sbt-1.2.8.tgz
 $> echo 'export PATH="$PATH:/opt/sbt/bin"' >> ~/.bashrc
 $> export PATH="$PATH:/opt/sbt/bin"
