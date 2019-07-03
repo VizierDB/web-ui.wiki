@@ -86,7 +86,16 @@ export VIZIERSERVER_SERVER_PORT="5000"
 export VIZIERSERVER_SERVER_LOCAL_PORT="5000"
 export VIZIERSERVER_MAX_UPLOAD_SIZE="16777216"
 export VIZIERSERVER_DEBUG="True"
-export VIZIERENGINE_DATA_DIR="/data/vizier"
+export VIZIERENGINE_DATA_DIR="./vizier"
+export VIZIERSERVER_PACKAGE_PATH="./resources/packages/common:./resources/packages/mimir"
+export VIZIERSERVER_PROCESSOR_PATH="./resources/processors/common:./resources/processors/mimir"
+
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+if command -v pyenv 1>/dev/null 2>&1; then
+  eval "$(pyenv init -)"
+fi
+
 
 cd $(dirname $0)
 FLASK_APP=vizier.wsgi:app flask run
