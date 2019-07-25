@@ -7,13 +7,17 @@ $> sudo apt install python2.7 python-pip openjdk-8-jre
 $> pip2 install setuptools wheel
 ```
 
-### OSX-Homebrew
+### OSX
 
 ```
+## With Homebrew
 $> brew install python@2 
+## With MacPorts
+$> sudo port install py-pip
+## With Both
 $> pip2 install setuptools wheel
 ```
-Download and install [Java JDK-8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) (v9 or higher will not work with Spark)
+You will also need to download and install [Java JDK-8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) (v9 or higher will not work with Spark)
 
 -----
 
