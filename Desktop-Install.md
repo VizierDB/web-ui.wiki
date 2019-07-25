@@ -26,3 +26,11 @@ You may need to add your user bin directory (typically `~/.local/bin`) to your `
 ```
 $> vizier
 ```
+
+## Uninstall Vizier
+
+```
+# Uninstall Pip
+$> pip2 uninstall vizier-webapi
+$> rm -r ~/.cache/coursier
+```
