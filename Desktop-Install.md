@@ -13,7 +13,7 @@ $> pip2 install setuptools wheel
 ## With Homebrew
 $> brew install python@2 
 ## With MacPorts
-$> sudo port install py-pip
+$> sudo port install py27-pip
 ## With Both
 $> pip2 install setuptools wheel
 ```
