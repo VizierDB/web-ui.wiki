@@ -1,21 +1,26 @@
-## Prerequisites
+## Install Prerequisites
 
-* Pip 
-* Java 1.8
-
-## Install
+### Ubuntu
 
 ```
-# Install Locally
-$> pip install vizier-webapi
+$> sudo apt install python2.7 python-pip openjdk-8-jre
+$> pip2 install setuptools wheel
 ```
-**Note:** If installing locally you must add the user-level bin directory to your PATH environment variable.  (Usually `~/.pip/...???.../`)
 
+### OSX-Homebrew
 
 ```
-# Install Globally
-$> sudo -H pip install vizier-webapi
+$> brew install python@2 
+$> pip2 install setuptools wheel
 ```
+Download and install [Java JDK-8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) (v9 or higher will not work with Spark)
+
+## Install Vizier
+
+```
+$> pip2 install vizier-webapi
+```
+You may need to add your user bin directory (typically `~/.local/bin`) to your `PATH` environment variable
 
 ## Run
 ```
