@@ -30,7 +30,6 @@ $> vizier
 ## Uninstall Vizier
 
 ```
-# Uninstall Pip
 $> pip2 uninstall vizier-webapi
 $> rm -r ~/.cache/coursier
 ```
