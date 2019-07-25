@@ -15,6 +15,8 @@ $> pip2 install setuptools wheel
 ```
 Download and install [Java JDK-8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) (v9 or higher will not work with Spark)
 
+-----
+
 ## Install Vizier
 
 ```
@@ -26,6 +28,8 @@ You may need to add your user bin directory (typically `~/.local/bin`) to your `
 ```
 $> vizier
 ```
+
+-----
 
 ## Uninstall Vizier
 
