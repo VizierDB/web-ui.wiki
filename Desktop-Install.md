@@ -23,6 +23,17 @@ $> sudo port install py27-pip
 $> pip2 install setuptools wheel
 ```
 
+### Windows 10
+Enable Windows Subsystem for Linux:
+https://docs.microsoft.com/en-us/windows/wsl/install-win10
+Install bash:
+https://www.microsoft.com/en-us/p/ubuntu/9nblggh4msv6?activetab=pivot:overviewtab
+```
+$> sudo apt install python2.7 openjdk-8-jre-headless
+$> ln -s /usr/bin/python2.7 /usr/local/bin/python
+$> curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+$> python get-pip.py
+```
 -----
 
 ## Install Vizier
