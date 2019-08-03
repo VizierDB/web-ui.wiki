@@ -1,5 +1,8 @@
 ## Install Prerequisites
 
+### Docker
+See instructions [here](https://github.com/VizierDB/docker-desktop/blob/master/README.md)
+
 ### Ubuntu
 
 ```
