@@ -60,11 +60,11 @@ $> pip2 uninstall vizier-webapi
 $> rm -r ~/.cache/coursier
 ```
 
-#### Why are you using Java 8?
+#### Why don't you support Java 11?
 
 Spark, which we use for most data processing, [does not currently support Java JRE 9 or later](https://issues.apache.org/jira/browse/SPARK-24417).  We plan to add support for Java 11 as soon as Spark does.
 
-#### Why are you using Python 2?
+#### Why don't you support Python 3?
 
 We're [working on it](https://github.com/VizierDB/web-api-async/issues/5).
 
