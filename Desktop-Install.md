@@ -60,6 +60,15 @@ $> pip2 uninstall vizier-webapi
 $> rm -r ~/.cache/coursier
 ```
 
+#### Why are you using Java 8?
+
+Spark, which we use for most data processing, [does not currently support Java JRE 9 or later](https://issues.apache.org/jira/browse/SPARK-24417).  We plan to add support for Java 11 as soon as Spark does.
+
+#### Why are you using Python 2?
+
+We're [working on it](https://github.com/VizierDB/web-api-async/issues/5).
+
+
 #### I get a bunch of goop saying "java.lang.IllegalArgumentException"
 
-Spark (until very recently) did not support Java runtime version 9 or higher.  Your java version is too high.  You will need to install an earlier version (different versions of java can co-exist).  You can download Java 8 from [here](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+Spark [does not support Java JRE 9 or later](https://issues.apache.org/jira/browse/SPARK-24417).  You need Java JRE 8 installed (note that you can have multiple JREs installed at the same time).  You can download Java JRE 8 from [here](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
