@@ -41,7 +41,7 @@ $> python get-pip.py
 ## Install Vizier
 
 ```
-$> pip2 install vizier-webapi
+$> pip2 install --user vizier-webapi
 ```
 You may need to add your user bin directory (typically `~/.local/bin`) to your `PATH` environment variable
 
