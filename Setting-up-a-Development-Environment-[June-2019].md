@@ -1,6 +1,6 @@
 ## Setup
 
-These instructions were tested on Linux Mint 19, and should be viable for any ubuntu/debian based distribution of Linux.
+These instructions were tested on Linux Mint 19 and Ubuntu 16, and should be viable for any ubuntu/debian based distribution of Linux.
 
 #### Install pyenv and python 2.7.16
 
@@ -31,6 +31,7 @@ $> export PATH="$PATH:/opt/sbt/bin"
 ```
 $> apt install yarn
 ```
+You may need to set up the repositories for [yarn](https://yarnpkg.com/en/docs/install#debian-stable) and [nodejs]( https://github.com/nodesource/distributions/blob/master/README.md).
 
 ## Install Vizier Stack
 
