@@ -107,6 +107,7 @@ export VIZIERSERVER_DEBUG="True"
 export VIZIERENGINE_DATA_DIR="./vizier"
 export VIZIERSERVER_PACKAGE_PATH="./resources/packages/common:./resources/packages/mimir"
 export VIZIERSERVER_PROCESSOR_PATH="./resources/processors/common:./resources/processors/mimir"
+export VIZIERSERVER_APP_PATH="/vizier-db/api/v1"
 
 # The following line assumes web-ui is in the same directory as web-api-async
 export WEB_UI_STATIC_FILES=`pwd`"/../web-ui/build/"
