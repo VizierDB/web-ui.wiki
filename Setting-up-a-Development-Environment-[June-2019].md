@@ -112,7 +112,6 @@ See instructions [here](https://test-vizier-db.readthedocs.io/en/latest/install.
 ```
 $> git clone https://github.com/VizierDB/web-ui
 $> cd web-ui
-$> git checkout async-backend
 $> yarn install
 ```
 
