@@ -81,8 +81,8 @@ See instructions [here](https://test-vizier-db.readthedocs.io/en/latest/install.
 ```
 $> git clone https://github.com/VizierDB/web-api-async.git
 $> cd web-api-async
-$> git checkout mimir-vizier-api
-$> pyenv local 2.7.16
+$> pyenv local 3.7.4
+$> pip install wheel
 $> pip install git+https://github.com/VizierDB/Vistrails.git
 $> pip install -r requirements.txt
 $> pip install -e .
