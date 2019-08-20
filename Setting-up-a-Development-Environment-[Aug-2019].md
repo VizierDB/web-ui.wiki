@@ -2,7 +2,7 @@
 
 These instructions were tested on Linux Mint 19, and should be viable for any ubuntu/debian based distribution of Linux.
 
-#### Install pyenv and python 2.7.16
+#### Install pyenv and python3
 
 See instructions [here](https://github.com/pyenv/pyenv)
 ```
@@ -11,7 +11,7 @@ $> echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
 $> echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
 $> echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n  eval "$(pyenv init -)"\nfi' >> ~/.bashrc
 $> source ~/.bashrc
-$> pyenv install 2.7.16
+$> pyenv install 3.7.4
 ```
 
 #### Install sbt
