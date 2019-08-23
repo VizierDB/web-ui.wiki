@@ -6,8 +6,8 @@ See instructions [here](https://github.com/VizierDB/docker-desktop/blob/master/R
 ### Ubuntu
 
 ```
-$> sudo apt install python2.7 python-pip openjdk-8-jre
-$> pip2 install setuptools wheel
+$> sudo apt install python3 python3-pip openjdk-8-jre
+$> pip3 install setuptools wheel
 ```
 
 ### macOS
@@ -16,14 +16,14 @@ You will need to download and install [Java JDK-8](https://www.oracle.com/techne
 
 ##### With Homebrew
 ```
-$> brew install python@2 
-$> pip2 install setuptools wheel
+$> brew install python 
+$> pip3 install setuptools wheel
 ```
 
 ##### With MacPorts
 ```
-$> sudo port install py27-pip
-$> pip2 install setuptools wheel
+$> sudo port install py34-pip
+$> pip3 install setuptools wheel
 ```
 
 ### Windows 10
@@ -31,8 +31,8 @@ $> pip2 install setuptools wheel
 
 [Install bash](https://www.microsoft.com/en-us/p/ubuntu/9nblggh4msv6?activetab=pivot:overviewtab)
 ```
-$> sudo apt install python2.7 openjdk-8-jre-headless
-$> ln -s /usr/bin/python2.7 /usr/local/bin/python
+$> sudo apt install python3 openjdk-8-jre-headless
+$> ln -s /usr/bin/python3 /usr/local/bin/python
 $> curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
 $> python get-pip.py
 ```
@@ -41,7 +41,7 @@ $> python get-pip.py
 ## Install Vizier
 
 ```
-$> pip2 install --user vizier-webapi
+$> pip3 install --user vizier-webapi
 ```
 You may need to add your user bin directory (typically `~/.local/bin`) to your `PATH` environment variable
 
@@ -56,7 +56,7 @@ $> vizier
 
 #### How do I uninstall Vizier?
 ```
-$> pip2 uninstall vizier-webapi
+$> pip3 uninstall vizier-webapi
 $> rm -r ~/.cache/coursier
 ```
 
@@ -64,9 +64,9 @@ $> rm -r ~/.cache/coursier
 
 Spark, which we use for most data processing, [does not currently support Java JRE 9 or later](https://issues.apache.org/jira/browse/SPARK-24417).  We plan to add support for Java 11 as soon as Spark does.
 
-#### Why don't you support Python 3?
+#### ~Why don't you support Python 3?~
 
-We're [working on it](https://github.com/VizierDB/web-api-async/issues/5).
+~We're [working on it](https://github.com/VizierDB/web-api-async/issues/5).~
 
 
 #### I get a bunch of goop saying "java.lang.IllegalArgumentException"
