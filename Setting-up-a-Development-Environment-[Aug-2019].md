@@ -31,6 +31,8 @@ $> export PATH="$PATH:/opt/sbt/bin"
 ```
 $> apt install yarn
 ```
+You may need to set up the repositories for [yarn](https://yarnpkg.com/en/docs/install#debian-stable) and [nodejs]( https://github.com/nodesource/distributions/blob/master/README.md).
+
 
 ## Install Vizier Stack
 
