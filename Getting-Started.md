@@ -15,6 +15,10 @@ Vizier is up and running:
 ```
 Open the URL you see in your favorite web browser (Vizier gets tested on Chrome and Firefox, if you have problems with any other browser, [report it](https://github.com/VizierDB/web-ui/issues) so we can fix it).  If everything worked, you should see the following.
 
+![](https://vizierdb.info/assets/screenshots/FreshProjectList.png)
+
+Click the (+) to create a new project and name it ... 
+
 ### Loading a Dataset
 
 
