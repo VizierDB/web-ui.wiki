@@ -1,7 +1,10 @@
-# Welcome to Vizier DB - User Interface Repository
+## VizierDB Documentation
 
-This repository contains the code for the Vizier DB Web User Interface. This project was bootstrapped with [Create React App](https://github.com/facebookincubator/create-react-app).
-
-## Documentation
-
-[Access and Manipulate Datasets from Python Code](https://github.com/VizierDB/web-ui/wiki/Python-API-to-Access-and-Manipulate-Datasets-from-Notebook-Cells)
+1. [Install Vizier Desktop](Desktop-Install)
+2. [Getting Started](Getting-Started]
+3. Using Vizier Cells
+   * Using the [Load Dataset Cell](Cell-LoadDataset)
+   * Using the [Python Cell](Cell-Python)
+   * Using the [SQL Cell](Cell-SQL)
+   * Using [Lens Cells](Cell-Lenses)
+  
