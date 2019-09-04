@@ -43,4 +43,4 @@ For now, we're going to load a dataset from the NYS Open Data Portal.  For this 
 https://health.data.ny.gov/api/views/kibp-u2ip/rows.csv?accessType=DOWNLOAD
 ```
 
-Copy this link, **paste it into the URL field**, and *click the "save" button to the right of the field**.  Then **Name the dataset "ticks"** and *click the green submit button* at the bottom of the cell.  You can leave all of the other options as-is.  Vizier will think a little and the interface will change.
+Copy this link, **paste it into the URL field**, and **click the "save" button to the right of the field**.  Then **Name the dataset "ticks"** and *click the green submit button* at the bottom of the cell.  You can leave all of the other options as-is.  Vizier will think a little and the interface will change.
