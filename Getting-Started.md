@@ -31,12 +31,16 @@ There are also two menus that will appear later in the tutorial.  In the upper r
 
 ### Loading a Dataset
 
-Notebooks are made of cells, each of which is one step in a larger analytics workflow.  If you've used other notebooks like Jupyter, these should be familiar.  One major difference in Vizier is that there are many different types of cells or "modules", for you to choose from.  Go ahead and **click the (+) symbol** to create a new cell and **pick Load Dataset module**.  You should see a screen like this.
+Notebooks are made of cells, each representing one step in a larger analytics workflow.  If you've used other notebooks like Jupyter, these should be familiar.  One major difference in Vizier is that there are many different types of cells or "modules", for you to choose from.  Go ahead and **click the (+) symbol** to create a new cell and **pick Load Dataset module**.  You should see a screen like this.
 
+![](https://vizierdb.info/assets/screenshots/LoadDataset.png)
 
+Although you can certainly use Python or Scala to get data into Vizier, Load Dataset cells make the process easy.  Let's go through the interface.  At the top, you name the dataset.  You can drag a file onto the cell to upload it, or provide a URL to load data from.  For more details, consult the [`LOAD DATASET` cell documentation](Cell-LoadDataset).
 
+For now, we're going to load a dataset from the NYS Open Data Portal.  For this example, we'll be using the 2019 [Deer Tick Surveilance Dataset](https://health.data.ny.gov/Health/Deer-Tick-Surveillance-Nymphs-May-to-Sept-excludin/kibp-u2ip/data). The NYS open data portal provides a convenient CSV download link: 
 
-Notebooks are made of cells.  If you've used other notebooks like Jupyter, one of the main differences Vizier 
-
-
+```
 https://health.data.ny.gov/api/views/kibp-u2ip/rows.csv?accessType=DOWNLOAD
+```
+
+Copy this link, **paste it into the URL field**, and *click the "save" button to the right of the field**.  Then **Name the dataset "ticks"** and *click the green submit button* at the bottom of the cell.  You can leave all of the other options as-is.  Vizier will think a little and the interface will change.
