@@ -35,7 +35,7 @@ Notebooks are made of cells, each representing one step in a larger analytics wo
 
 ![](https://vizierdb.info/assets/screenshots/LoadDataset.png)
 
-Although you can certainly use Python or Scala to get data into Vizier, Load Dataset cells make the process easy.  Let's go through the interface.  At the top, you name the dataset.  You can drag a file onto the cell to upload it, or provide a URL to load data from.  For more details, consult the [`LOAD DATASET` cell documentation](Cell-LoadDataset).
+While there's nothing stopping you from using Python or Scala to get data into Vizier, Load Dataset cells make things easier.  Let's start with the interface.  At the top, you give the dataset a name that you'll use to refer to it later in notebook.  You can drag a file onto the cell to upload it, or provide a URL to load data from.  For more details, consult the [`LOAD DATASET` cell documentation](Cell-LoadDataset).
 
 For now, we're going to load a dataset from the NYS Open Data Portal.  For this example, we'll be using the 2019 [Deer Tick Surveilance Dataset](https://health.data.ny.gov/Health/Deer-Tick-Surveillance-Nymphs-May-to-Sept-excludin/kibp-u2ip/data). The NYS open data portal provides a convenient CSV download link: 
 
