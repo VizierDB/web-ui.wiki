@@ -21,7 +21,7 @@ Open the URL you see in your favorite web browser (Vizier gets tested on Chrome 
 
 ![](https://vizierdb.info/assets/screenshots/BlankProject.png)
 
-Let's get acquainted with the Vizier interface.  In the upper left are several menus:
+Let's get acquainted with the Vizier interface.  In the *top bar* are several menus:
 * **Projects** will let you rename the current project, switch to a different project, or export a project out of your copy of Vizier so someone else can import it into theirs.
 * **Branches** lets you control Vizier's versioning system, going back to older versions of the notebook or creating parallel branches.  If you've used GIT, you should feel right at home.  If not, don't worry, we'll get back to this menu later in the tutorial.
 * **Notebook** gets you back to the notebook view from anywhere.
@@ -54,13 +54,40 @@ Three things just happened:
 
 The point-and-click Load Dataset interface collapses and is replaced by the cell results, in this case the schema of the table that was just loaded.  You can always get back to the point and click interface by clicking on the cell.  You can click the red "Dismiss" button to hide the interface again.
 
-Let's have a look at the data itself.  Clicking on the little "console-output" computer icon next to the cell output will bring up the result tab menu.
+Let's have a look at the data itself.  **Click on the little "console-output" computer icon next to the cell output** to bring up the result tab menu.
 
 ![](https://vizierdb.info/assets/screenshots/GettingStarted/ResultTabsPopUpMenu.png)
 
-In addition to the raw console output, this menu allows you to bring up a view of any dataset in Vizier.  For example, we can open up the `ticks` dataset that we just loaded.
+In addition to the raw console output, this menu allows you to bring up a view of any dataset in Vizier.  For example, we can **open up the `ticks` dataset** that we just loaded.
 
 ![](https://vizierdb.info/assets/screenshots/GettingStarted/DatasetTab.png)
 
-As we add cells, the dataset view is a great way see what dataset looks like before and after a cell runs.  
+As we add cells, the dataset view is a great way see what a dataset looks like before and after a cell runs.  For a more interactive view, **click on the 'ticks' dataset entry in the top bar of the notebook**.
 
+![](https://vizierdb.info/assets/screenshots/Spreadsheet.png)
+
+This is Vizier's spreadsheet view.  In addition to viewing the data here, you can also edit it.  We're going to be working with the B_BURGDORFERI column, and you might note that this column is missing some values.  That's because these values are given as a percentage of the `TOTAL_TESTED` column, and on those rows there's a 0 in `TOTAL_TESTED`.  That makes sense for the dataset, but we want to treat those values as being 0s.  Go ahead and **replace all of the missing B_BURGDORFERI values with 0s**.  
+
+Now go back to the top bar and **click on Notebook** to get back to the notebook view.  You should see a bunch of "Update Cell" entries.  
+
+![](https://vizierdb.info/assets/screenshots/GettingStarted/UpdateCell.png) 
+
+Every time you make a change in the spreadsheet, it gets added to the notebook as part of a Vizier "Vizual Script" Cell.   This lets you keep track of everything you've done.  If you make a mistake, you can always delete any edit you make in the spreadsheet.  By default, Vizual collapses Vizual script cells together to make your notebook easier to read.  You can reveal the cells by clicking on them, or by going into the *Settings* menu.  
+
+Another way you can interact with data is through SQL.  If you aren't familiar with SQL, there's a great tutorial [here](https://www.w3schools.com/sql/default.asp).  It's great for bulk data transformations.  For example, we can filter the dataset down to just data for Albany with a SQL cell.  **Click the + button to create a new _SQL Query_ cell** then **add the following SQL**
+
+```
+SELECT * FROM ticks WHERE COUNTY = 'Albany'
+```
+
+**name the output dataset `albany`** and **hit the green submit button**.  
+
+![](https://vizierdb.info/assets/screenshots/GettingStarted/SQLCell.png) 
+
+Vizier will think for a bit and you'll have a new dataset called `albany`.  You can take a look at that through the result tab, but we're going to plot it.  **Click the + button to create a new _Plot_ cell**.  
+
+![](https://vizierdb.info/assets/screenshots/GettingStarted/Plot.png) 
+
+**Name the chart `albany`, pick `B_BURGDORFERI` as the data series column, pick `YEAR` as the X-axis, and pick __Line Chart__**.  Then **hit the green submit button**.  As a shortcut, you can always click control-enter while edtiting any cell to run it instead.
+
+![](https://vizierdb.info/assets/screenshots/GettingStarted/PlotResult.png) 
