@@ -44,3 +44,23 @@ https://health.data.ny.gov/api/views/kibp-u2ip/rows.csv?accessType=DOWNLOAD
 ```
 
 Copy this link, **paste it into the URL field**, and **click the "save" button to the right of the field**.  Then **Name the dataset "ticks"** and **click the green submit button** at the bottom of the cell.  You can leave all of the other options as-is.  Vizier will think a little and the interface will change.
+
+![](https://vizierdb.info/assets/screenshots/GettingStarted/LoadDatasetLoaded.png)
+
+Three things just happened:
+1. Vizier downloaded the file directly from the URL.
+2. Vizier analyzed the CSV file and figured out the column names (from the header row) and the column types (integer, real, string) from the data.
+3. Vizier made the file available as a dataset named `ticks`
+
+The point-and-click Load Dataset interface collapses and is replaced by the cell results, in this case the schema of the table that was just loaded.  You can always get back to the point and click interface by clicking on the cell.  You can click the red "Dismiss" button to hide the interface again.
+
+Let's have a look at the data itself.  Clicking on the little "console-output" computer icon next to the cell output will bring up the result tab menu.
+
+![](https://vizierdb.info/assets/screenshots/GettingStarted/ResultTabsPopUpMenu.png)
+
+In addition to the raw console output, this menu allows you to bring up a view of any dataset in Vizier.  For example, we can open up the `ticks` dataset that we just loaded.
+
+![](https://vizierdb.info/assets/screenshots/GettingStarted/DatasetTab.png)
+
+As we add cells, the dataset view is a great way see what dataset looks like before and after a cell runs.  
+
