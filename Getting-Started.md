@@ -136,6 +136,10 @@ for county in counties:
     print(county)
 ```
 A list of counties will pop up!  Let's draw a line for each county.
+
+![](https://vizierdb.info/assets/screenshots/GettingStarted/PythonResults.png) 
+
+
 Now **modify this cell, replacing it with the following**
 ```
 ds = vizierdb.get_dataset('ticks')
