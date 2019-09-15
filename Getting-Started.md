@@ -58,6 +58,8 @@ Let's have a look at the data itself.  **Click on the little "console-output" co
 
 ![](https://vizierdb.info/assets/screenshots/GettingStarted/ResultTabsPopUpMenu.png)
 
+### Spreadsheet View
+
 In addition to the raw console output, this menu allows you to bring up a view of any dataset in Vizier.  For example, we can **open up the `ticks` dataset** that we just loaded.
 
 ![](https://vizierdb.info/assets/screenshots/GettingStarted/DatasetTab.png)
@@ -74,6 +76,8 @@ Now go back to the top bar and **click on Notebook** to get back to the notebook
 
 Every time you make a change in the spreadsheet, it gets added to the notebook as part of a Vizier "Vizual Script" Cell.   This lets you keep track of everything you've done.  If you make a mistake, you can always delete any edit you make in the spreadsheet.  By default, Vizual collapses Vizual script cells together to make your notebook easier to read.  You can reveal the cells by clicking on them, or by going into the *Settings* menu.  
 
+### SQL Cells
+
 Another way you can interact with data is through SQL.  If you aren't familiar with SQL, there's a great tutorial [here](https://www.w3schools.com/sql/default.asp).  It's great for bulk data transformations.  For example, we can filter the dataset down to just data for Albany with a SQL cell.  **Click the + button to create a new _SQL Query_ cell** then **add the following SQL**
 
 ```
@@ -84,10 +88,89 @@ SELECT * FROM ticks WHERE COUNTY = 'Albany'
 
 ![](https://vizierdb.info/assets/screenshots/GettingStarted/SQLCell.png) 
 
-Vizier will think for a bit and you'll have a new dataset called `albany`.  You can take a look at that through the result tab, but we're going to plot it.  **Click the + button to create a new _Plot_ cell**.  
+Vizier will think for a bit and you'll have a new dataset called `albany`.  You can take a look at that through the result tab.  You can find out more in the [SQL Cell Documentation](Cell-SQL).
+
+### Plot Cells
+
+Let's see how `B_BURGDORFERI` rates have changed over time.  **Click the + button and create a new _Plot_ cell**.  
 
 ![](https://vizierdb.info/assets/screenshots/GettingStarted/Plot.png) 
 
 **Name the chart `albany`, pick `B_BURGDORFERI` as the data series column, pick `YEAR` as the X-axis, and pick __Line Chart__**.  Then **hit the green submit button**.  As a shortcut, you can always click control-enter while edtiting any cell to run it instead.
 
 ![](https://vizierdb.info/assets/screenshots/GettingStarted/PlotResult.png) 
+
+You can find out more in the [Plot Cell Documentation](Cell-Plot)
+
+### Python Cells
+
+Sometimes you need more than just a simple line plot or histogram.  For this, we can use [Python](https://www.python.org/) cells.  Vizier Desktop uses your system's Python version, so any libraries you've already installed (e.g., using [Pip](https://pypi.org/project/pip/)) will be available.  For creating plots, Vizier integrates the [Bokeh visualization library](https://bokeh.org/).  **Click the + button and create a new _Python Script_ cell**
+
+![](https://vizierdb.info/assets/screenshots/GettingStarted/EmptyPythonCell.png) 
+
+Vizier pre-loads the `vizierdb` module, which lets you interact with Vizier datasets.  **Click the _Show Code Examples_ button** and a list of examples of how you can use the `vizierdb` module will appear.  Click any example to append the appropriate code snippet to your cell.
+
+![](https://vizierdb.info/assets/screenshots/GettingStarted/PythonCodeExamples.png) 
+
+Let's start by re-creating the Albany B. Burgdorferi plot.  Click **Get Dataset** and then **Output Plot (Bokeh)**.  In the resulting code template, replace...
+* ...`unique-ds-name` on line 2 with `albany`
+* ...`MyFigure` on line 9 with `Albany B Bergdorferi`
+* ...`X-COLUMN-NAME` on line 11 with `YEAR`
+* ...`Y-COLUMN-NAME` on line 12 with `B_BURGDORFERI`
+Click the *green submit button* and you'll see the same plot you saw before but visualized through Bokeh.  Bokeh plots are interactive.  You can pan and zoom, or save the current view using the toolbar to the right of the plot.  Let's take a quick look at the anatomy of this script.
+* On line 2, `ds = vizierdb.get_dataset('albany')` gets us a copy of the dataset.
+* On line 9, `figure` is a Bokeh command that [creates a figure](https://docs.bokeh.org/en/latest/docs/reference/plotting.html#bokeh-plotting).  This function can takes a number of parameters including the plot's title, x/y axis labels, and other general configuration options.
+* On line 13, `ds.to_bokeh` is a function on Vizier datasets that transforms the dataset into a Bokeh-friendly format.  The entire dataset is converted, although be aware that for Bokeh, column names are _case-sensitive_.
+* On line 10, the `plot.line` function [draws the line](https://docs.bokeh.org/en/latest/docs/reference/plotting.html#bokeh.plotting.figure.Figure.line).  
+* Finally, on line 15, the `show` function actually displays the plot.  Bokeh is pre-configured by Vizier to output directly into the notebook.
+
+Next, let's plot lines for all counties.  We'll start by getting a list of counties.  **Click the + button to create a new _Python Script_ cell.** and then **add the following code**:
+```
+ds = vizierdb.get_dataset('ticks')
+
+counties = set()
+for row in ds.rows:
+    counties.add(row.get_value('COUNTY'))
+
+for county in counties:
+    print(county)
+```
+A list of counties will pop up!  Let's draw a line for each county.
+Now **modify this cell, replacing it with the following**
+```
+ds = vizierdb.get_dataset('ticks')
+
+counties = set()
+for row in ds.rows:
+    counties.add(row.get_value('COUNTY'))
+
+from bokeh.io import show
+from bokeh.plotting import figure
+from bokeh.models import CDSView, GroupFilter
+from bokeh.palettes import Category20
+
+source = ds.to_bokeh()
+plot = figure(title = "B Bergdorferi By County")
+
+for county, idx in zip(counties, range(0, len(counties))):
+    view = CDSView(
+      source = source, 
+      filters = [ GroupFilter(column_name = 'COUNTY', group = county) ]
+    )
+    plot.line(
+      x = 'YEAR', 
+      y = 'B_BURGDORFERI', 
+      source = ds.to_bokeh(),
+      view = view,
+      legend = county,
+      color = Category20[20][idx % 20]
+    )
+show(plot)
+```
+Again, **click the green Submit button** or **hit ctrl-return** and the plot will appear.  This version of the script iterates over each county and plots the corresponding set of rows from the data using Bokeh's [GroupFilter](https://bokeh.pydata.org/en/latest/docs/user_guide/data.html#filtering-data).  
+
+To find out more about plotting in python cells you can consult [The Bokeh Documentation](https://docs.bokeh.org/en/latest/docs/user_guide.html).  To find out more about using Python cells, consult the [Python Cell Documentation](Cell-Python).
+
+### Conclusion
+
+Hopefully you've gotten a taste of Vizier's capabilities.  To learn more, have a look at the [Vizier documentation](Home).
