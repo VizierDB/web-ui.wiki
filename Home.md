@@ -6,5 +6,6 @@
    * Using the [Load Dataset Cell](Cell-LoadDataset)
    * Using the [Python Cell](Cell-Python)
    * Using the [SQL Cell](Cell-SQL)
+   * Using the [Plot Cell](Cell-Plot)
    * Using [Lens Cells](Cell-Lenses)
 4. Hack on Vizier with a [Development Environment](Setting up a Development Environment)
