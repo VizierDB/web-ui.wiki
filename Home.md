@@ -2,10 +2,11 @@
 
 1. [Install Vizier Desktop](Desktop-Install)
 2. [Getting Started](Getting-Started)
-3. Using Vizier Cells
+3. [Basic Concepts](Vizier-Concepts)
+4. Using Vizier Cells
    * Using the [Load Dataset Cell](Cell-LoadDataset)
    * Using the [Python Cell](Cell-Python)
    * Using the [SQL Cell](Cell-SQL)
    * Using the [Plot Cell](Cell-Plot)
    * Using [Lens Cells](Cell-Lenses)
-4. Hack on Vizier with a [Development Environment](Setting up a Development Environment)
+5. Hack on Vizier with a [Development Environment](Setting up a Development Environment)
