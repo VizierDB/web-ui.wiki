@@ -10,13 +10,20 @@ A dataset is a table of data (also sometimes called a data frame) with rows and 
 
 Each dataset has a name and one or more named columns.  Each column also has a datatype (e.g., an Integer, a Real, a String, a Date, etc...).
 
+You can edit individual datasets in the Spreadsheet view.  Every edit you make adds a new "Vizual" script cell to the end of the notebook.
+
 ## Reproducible Execution
 
 Think of a Vizier notebook as a program that executes **in order**.  Datasets created by one cell are only visible to later cells in the notebook.  Similarly, any changes to a dataset (e.g., added rows, altered values) made by one cell only take effect in later cells.  
 
-Another way to think about it is that datasets are *versioned*.  Cells don't change datasets, they create new versions of the dataset.  Each cell sees the *version* of the datasets left for it by the previous cell.
+Vizier is all about keeping data science *reproducible*.  To do that,  Vizier keeps notebook contents up-to date.  If a cell changes: all cells that depend on it are re-executed.  
 
+Another way to think about it is that datasets are *versioned*.  Cells don't change datasets, they create new versions of the dataset.  Each cell sees the *version* of the datasets left for it by the previous cell.  If the version of the dataset that a cell read from changes, the cell gets re-run.
 
 ## Versioning and Branches
+
+Every time you make a change to the notebook, it is automatically tracked by Vizier.  You can see a history of all of your edits by opening the **History** item in the **Branches** menu.  From the history view, you can go back to a (read-only copy of) earlier version of the notebook.  
+
+You can also **branch** the history.  This creates a copy of the notebook from the version that you're currently looking at.  Edits to this branch are completely separate from all other branches.
 
 ## Warnings
