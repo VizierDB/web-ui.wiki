@@ -1,3 +1,5 @@
+# The Load Dataset Cell
+
 ![](https://vizierdb.info/assets/screenshots/LoadDataset.png)
 
 The `LOAD DATASET` cell creates a new dataset from an uploaded file or a URL.
