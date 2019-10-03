@@ -1,4 +1,4 @@
-## SQL
+# SQL
 
 ![](https://vizierdb.info/assets/screenshots/SQLCell.png)
 
