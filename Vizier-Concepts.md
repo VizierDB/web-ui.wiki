@@ -1,0 +1,22 @@
+## Notebooks
+
+Vizier is a [notebook interface](https://en.wikipedia.org/wiki/Notebook_interface), an interactive coding environment consisting of a series of cells.  Each *cell* performs one task in a larger analytics workflow represented by the notebook.  For example, one cell might load a dataset, the next cell might perform a regression based on that dataset, and a third might plot the results.  
+
+The killer feature of a notebook interface is that results appear after each cell, rather than after the entire workflow.  Each cell in Vizier has an output area, where you'll see plots, tables, and other cell outputs.
+
+## Datasets
+
+A dataset is a table of data (also sometimes called a data frame) with rows and columns.  Vizier asks you to keep your data [tidy](https://en.wikipedia.org/wiki/Tidy_data), with each column storing one variable and each row storing one record or measurement.  
+
+Each dataset has a name and one or more named columns.  Each column also has a datatype (e.g., an Integer, a Real, a String, a Date, etc...).
+
+## Reproducible Execution
+
+Think of a Vizier notebook as a program that executes **in order**.  Datasets created by one cell are only visible to later cells in the notebook.  Similarly, any changes to a dataset (e.g., added rows, altered values) made by one cell only take effect in later cells.  
+
+Another way to think about it is that datasets are *versioned*.  Cells don't change datasets, they create new versions of the dataset.  Each cell sees the *version* of the datasets left for it by the previous cell.
+
+
+## Versioning and Branches
+
+## Warnings
