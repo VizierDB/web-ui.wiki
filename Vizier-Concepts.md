@@ -27,3 +27,10 @@ Every time you make a change to the notebook, it is automatically tracked by Viz
 You can also **branch** the history.  This creates a copy of the notebook from the version that you're currently looking at.  Edits to this branch are completely separate from all other branches.
 
 ## Warnings
+
+Some cells ([Load Dataset](Cell-LoadDataset) and the [Lenses](Cell-Lens)) annotate your data with data warnings when things break (e.g., when they load a malformed value).  Affected cells show up in red.  You can click on the Warnings tab in the top bar to see a list of warnings on each dataset.
+
+Warnings stick with a dataset and cells.  For example, when you run an aggregate SQL query, the aggregate value will be tagged with all warnings that were applied to the values being aggregated.
+
+
+These show up in the warnings tab of the top bar 
