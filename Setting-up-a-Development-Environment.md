@@ -44,7 +44,6 @@ See instructions [here](https://github.com/UBOdin/mimir).  Make sure SBT is inst
 ```
 $> git clone https://github.com/UBOdin/mimir.git
 $> cd mimir.git
-$> git checkout mimir-vizier-api
 $> sbt compile
 ```
 
