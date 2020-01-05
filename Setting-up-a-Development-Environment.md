@@ -128,4 +128,4 @@ This script, when run will start an API server on port 5000.  You can test to se
 $> curl http://localhost:5000
 ```
 
-You should now be able to connect to the Vizier UI at http://localhost:5000/vizier-db/api/v1/web-ui/
+You should now be able to connect to the Vizier UI at http://localhost:5000/vizier-db/api/v1/web-ui/vizier-db
