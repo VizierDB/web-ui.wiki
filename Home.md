@@ -10,3 +10,4 @@
    * Using the [Plot Cell](Cell-Plot)
    * Using [Lens Cells](Cell-Lenses)
 5. Hack on Vizier with a [Development Environment](Setting-up-a-Development-Environment)
+   * [Create new Cell Types](DevGuide-Cells)
