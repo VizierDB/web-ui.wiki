@@ -67,7 +67,7 @@ A processor definition is a YAML file with the suffix `*.yaml` that declares cod
 The processor class should be a subclass of [vizier.engine.task.processor.TaskProcessor](https://github.com/VizierDB/web-api-async/blob/f8db2fe86d6bd893780ee6fc727f32a7e62c56a6/vizier/engine/task/processor.py#L76).  For examples, see the [PyCellTaskProcessor](https://github.com/VizierDB/web-api-async/blob/master/vizier/engine/packages/pycell/processor.py).  A processor class must implement a single function:
 ```
     def execute_script(self, args, context):
-        """Execute a Python script in the given context.
+        """Execute a single cell
         Parameters
         ----------
         args: vizier.viztrail.command.ModuleArguments
