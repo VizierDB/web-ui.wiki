@@ -37,9 +37,45 @@ A format object specifies how to render a piece of data in the cell, and used pr
 
 #### `parameter` Objects
 A parameter object specifies a parameter for the cell, including type information and data entry details.  There are six required fields:
-* `id`: 
-* `name`:
-* `index`:
-* `hidden`:
-* `required`: 
-* `datatype`: 
+* `id`: A unique identifier of the variable that this parameter configures
+* `name`: The human-readable name describing this parameter
+* `index`: An integer denoting the position of this parameter [[in the display???]]
+* `hidden`: True if this parameter should be hidden from the user
+* `required`: True if this parameter requires a value
+* `datatype`: The type of parameter.  One of the following:
+    * `dataset`: Pop-up menu to select one dataset.  No additional fields required.
+    * `colid`: Pop-up menu to select one column.  [[Defaults to selecting columns from the first `dataset` parameter in the cell???]]
+    * `rowid`: A row identifier.
+    * `bool`: A checkbox.
+    * `string`: Free text entry parameter.  No additional fields required.  Optionally, to create a pop-up list add a `values` field that's an array of objects with the following fields:
+        * `isDefault`: `true` if this should be the default for the pop-up.  `false` otherwise.
+        * `text`: The text to display for this option.
+        * `value`: The value to use for the parameter if this option is selected.
+    * `list`: A variable-length list of replicated parameters.  To define the sub-parameters of each "row" of the list, add a `parent` field to each sub-parameter with the `id` of the list parameter.
+    * `record`: A block used to define a JSON object.   To define the sub-parameters of the record, add a `parent` field to each sub-parameter with the `id` of the record parameter.
+    * `code`: A code entry block.  Requires a `language` field set to `sql`, `python`, `scala`, or `markdown`
+
+## Defining a Processor
+
+A processor definition is a YAML file with the suffix `*.yaml` that declares code for processing cells from one or more packages.  For example, see [pycell.yaml](https://github.com/VizierDB/web-api-async/blob/master/resources/processors/common/pycell.yaml).  Required fields include:
+
+* `packages`: An array of strings defining a list of package names implemented by this processor.
+* `engine`: A record with the fields:
+    * `className`: The name of the class implementing the processor.  
+    * `moduleName`: The name of the module in which the processor class resides.
+
+The processor class should be a subclass of [vizier.engine.task.processor.TaskProcessor](https://github.com/VizierDB/web-api-async/blob/f8db2fe86d6bd893780ee6fc727f32a7e62c56a6/vizier/engine/task/processor.py#L76).  For examples, see the [PyCellTaskProcessor](https://github.com/VizierDB/web-api-async/blob/master/vizier/engine/packages/pycell/processor.py).  A processor class must implement a single function:
+```
+    def execute_script(self, args, context):
+        """Execute a Python script in the given context.
+        Parameters
+        ----------
+        args: vizier.viztrail.command.ModuleArguments
+            User-provided command arguments
+        context: vizier.engine.task.base.TaskContext
+            Context in which a task is being executed
+        Returns
+        -------
+        vizier.engine.task.processor.ExecResult
+        """
+```
