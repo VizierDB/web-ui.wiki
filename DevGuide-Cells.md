@@ -51,6 +51,7 @@ A parameter object specifies a parameter for the cell, including type informatio
         * `isDefault`: `true` if this should be the default for the pop-up.  `false` otherwise.
         * `text`: The text to display for this option.
         * `value`: The value to use for the parameter if this option is selected.
+    * `fileid`: A file picker (specify by URL or Upload).  
     * `list`: A variable-length list of replicated parameters.  To define the sub-parameters of each "row" of the list, add a `parent` field to each sub-parameter with the `id` of the list parameter.
     * `record`: A block used to define a JSON object.   To define the sub-parameters of the record, add a `parent` field to each sub-parameter with the `id` of the record parameter.
     * `code`: A code entry block.  Requires a `language` field set to `sql`, `python`, `scala`, or `markdown`
