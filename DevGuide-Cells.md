@@ -47,6 +47,7 @@ A parameter object specifies a parameter for the cell, including type informatio
     * `colid`: Pop-up menu to select one column.  [[Defaults to selecting columns from the first `dataset` parameter in the cell???]]
     * `rowid`: A row identifier.
     * `bool`: A checkbox.
+    * `decimal`: A decimal number
     * `string`: Free text entry parameter.  No additional fields required.  Optionally, to create a pop-up list add a `values` field that's an array of objects with the following fields:
         * `isDefault`: `true` if this should be the default for the pop-up.  `false` otherwise.
         * `text`: The text to display for this option.
