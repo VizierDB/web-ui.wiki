@@ -42,7 +42,7 @@ Run these commands in the working directory where you plan to edit Vizier.
 
 See instructions [here](https://github.com/UBOdin/mimir).  Make sure SBT is installed and on your path.
 ```
-$> git clone https://github.com/UBOdin/mimir.git
+$> git clone https://github.com/UBOdin/mimir.git --branch mimir-vizier-api
 $> cd mimir
 $> sbt compile
 ```
