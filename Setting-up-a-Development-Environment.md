@@ -38,24 +38,34 @@ You may need to set up the repositories for [yarn](https://yarnpkg.com/en/docs/i
 
 Run these commands in the working directory where you plan to edit Vizier.
 
-#### Install and run Mimir
+#### Install and run Mimir v2
 
 See instructions [here](https://github.com/UBOdin/mimir).  Make sure SBT is installed and on your path.
 ```
-$> git clone https://github.com/UBOdin/mimir.git --branch mimir-vizier-api
-$> cd mimir
+$> git clone https://github.com/UBOdin/mimir-caveats.git
+$> cd mimir-caveats
+$> sbt publishLocal
+$> cd ..
+$> git clone https://github.com/UBOdin/mimir-api.git
+$> cd mimir-api
 $> sbt compile
 ```
 
 Run Mimir-Vizier with
 ```
-$> sbt runMimirVizier
+$> sbt run
 ```
 
 You can test that the Mimir server is running with:
 ```
 $> curl http://localhost:8089
 ```
+
+##### Other Useful Hints for Scala Development
+* SBT can be painfully slow.  Just type `sbt` to get into interactive mode... it's a bit faster.
+* If that's not fast enough, try [bloop](https://scalacenter.github.io/bloop/).  It requires a little more setup, but makes compiling a lot smoother.
+* [Scala Metals](https://scalameta.org/metals/) integrates nicely with most popular Code Editors and IDEs.
+
 
 #### Install, Configure, and Build Vizier-UI
 
