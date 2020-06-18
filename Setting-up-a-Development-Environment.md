@@ -90,7 +90,7 @@ $> yarn build
 
 See instructions [here](https://test-vizier-db.readthedocs.io/en/latest/install.html#install-manually) and [here](https://github.com/VizierDB/web-api-async).
 ```
-$> git clone https://github.com/VizierDB/web-api-async.git
+$> git clone https://github.com/VizierDB/web-api-async.git --branch mimir-api-integration
 $> cd web-api-async
 $> pyenv local 3.7.4
 $> pip install wheel
