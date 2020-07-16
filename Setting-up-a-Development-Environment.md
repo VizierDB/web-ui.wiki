@@ -29,7 +29,7 @@ $> export PATH="$PATH:/opt/sbt/bin"
 
 #### Install yarn
 
-Follow the instructions here: https://classic.yarnpkg.com/en/docs/install#debian-stable
+Follow the instructions here: https://classic.yarnpkg.com/en/docs/install
 
 ## Install Vizier Stack
 
