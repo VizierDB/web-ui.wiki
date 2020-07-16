@@ -68,6 +68,7 @@ $> curl http://localhost:8089
 
 See instructions [here](https://test-vizier-db.readthedocs.io/en/latest/install.html#install-manually).
 ```
+$> cd web-api-async
 $> git clone https://github.com/VizierDB/web-ui
 $> cd web-ui
 $> yarn install
