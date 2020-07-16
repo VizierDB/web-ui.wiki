@@ -38,7 +38,10 @@ Each Python cell starts with a `vizierdb` already loaded, which allows you to ac
 * `vizierdb.create_dataset(ds_name, ds)`: Create a new dataset named `ds_name` with the data referenced by the handle `ds`, including any changes applied to `ds`.  Throws an error if `ds_name` is already a valid dataset name.
 * `vizierdb.rename_dataset(ds_name, ds_new_name)`: Rename the existing dataset `ds_name` to `ds_new_name`.
 * `vizierdb.drop_dataset(ds_name)`: Hide the specified dataset from subsequent cells.
-* `vizierdb.export_module( x )`: Export a variable, class, or function.  The variable, class, or function will be visible in subsequent python cells. A dependency will be created to subsequent cells that reference the variable, class, or function.
+* `vizierdb.export_module( x )`: Export a variable, class, or function.  The variable, class, or function will be visible in subsequent python cells. A dependency will be created to subsequent cells that reference the variable, class, or function, triggering re-execution if this cell is re-run.
+
+**Note on `export_module`**: Each python cell runs in a fresh interpreter.  As a result, unlike Jupyter, `export_module` is analogous to creating a library file that is `import`ed into all subsequent cells.  It is recommended that you not put expensive initialization code in the class, function, or variable definition, as this code will be run anew in every cell. 
+
 
 ##### Dataset Handle Methods
 **Note**: any methods that mutate the dataset (e.g., `insert_row` or `insert_column`) will not be persisted until you call `update_dataset` or `create_dataset` as described above.
