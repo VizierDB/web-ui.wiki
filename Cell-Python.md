@@ -11,8 +11,8 @@ The Python cell executes a single [Python 3](https://www.python.org/) script in 
 #### If you're used to Jupyter...
 
 There are two major differences in Vizier:
-1. Each Python cell is started in a fresh interpreter.  Variables instantiated in one cell will not be visible in any other cells.  Only datasets created using the `vizierdb` module (described below) will be available to later cells.
-2. Cells are always run *in order*.  Only datasets created by earlier cells will be visible.
+1. Each Python cell is started in a fresh interpreter.  Variables instantiated in one cell will not be visible in any other cells by default.  Only datasets created using the `vizierdb` module (described below), or variables, functions, or classes exported with `vizierdb.export_module` will be available to later cells.
+2. Cells are always run *in order*.  Only datasets and variables created by cells *above in the noteboook* will be visible.
 
 #### Packages
 
@@ -20,7 +20,7 @@ Python cells run using the same Python interpreter used to launch Vizier.  If yo
 
 ##### Bokeh
 
-VizierDB has been integrated with the [Bokeh](https://bokeh.pydata.org) plotting library.  Using `show(plot)` as you would normally will display the plot inline in Vizier.
+VizierDB has been integrated with the [Bokeh](https://bokeh.pydata.org) plotting library.  Using `show(plot)` as you would normally will display the plot inline in Vizier.  No magic is required.
 
 
 #### Code Snippets
