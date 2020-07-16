@@ -1,6 +1,6 @@
 ## TL;DR
 
-Unlike Jupyter, **variables and imports from one cell are not available in later cells**.  To pass information from one cell to another, create a dataset using the `vizierdb` module.
+Unlike Jupyter, **variables and imports from one cell are not available in later cells**.  To pass information from one cell to another, create a dataset or export a variable using the `vizierdb` module.
 
 # The Python Cell
 ## Python
@@ -38,6 +38,7 @@ Each Python cell starts with a `vizierdb` already loaded, which allows you to ac
 * `vizierdb.create_dataset(ds_name, ds)`: Create a new dataset named `ds_name` with the data referenced by the handle `ds`, including any changes applied to `ds`.  Throws an error if `ds_name` is already a valid dataset name.
 * `vizierdb.rename_dataset(ds_name, ds_new_name)`: Rename the existing dataset `ds_name` to `ds_new_name`.
 * `vizierdb.drop_dataset(ds_name)`: Hide the specified dataset from subsequent cells.
+* `vizierdb.export_module( x )`: Export a variable, class, or function.  The variable, class, or function will be visible in subsequent python cells. A dependency will be created to subsequent cells that reference the variable, class, or function.
 
 ##### Dataset Handle Methods
 **Note**: any methods that mutate the dataset (e.g., `insert_row` or `insert_column`) will not be persisted until you call `update_dataset` or `create_dataset` as described above.
@@ -49,6 +50,7 @@ Each Python cell starts with a `vizierdb` already loaded, which allows you to ac
 * `ds.insert_column( col_name, position = pos )`: Insert a new column into `ds` with the specified name at the specified position. 
 * `ds.delete_column( col_name )`: Delete the specified column `col_name` and all associated data.
 * `ds.to_bokeh()`: Translate the dataset to a [bokeh](https://bokeh.pydata.org/) [ColumnDataSource](https://bokeh.pydata.org/en/latest/docs/reference/models/sources.html#bokeh.models.sources.ColumnDataSource) for plotting.
+* `ds.save( [name = name] )`: Save the dataset under its original name, or optionally save it under a new name.  Equivalent to calling `vizierdb.update_dataset` or `vizierdb.create_dataset` respectively.
 
 ##### Column Handle Methods
 These are the elements of `ds.columns`
