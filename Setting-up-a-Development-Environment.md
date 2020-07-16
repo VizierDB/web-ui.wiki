@@ -28,11 +28,8 @@ $> export PATH="$PATH:/opt/sbt/bin"
 
 
 #### Install yarn
-```
-$> apt install yarn
-```
-You may need to set up the repositories for [yarn](https://yarnpkg.com/en/docs/install#debian-stable) and [nodejs]( https://github.com/nodesource/distributions/blob/master/README.md).
 
+Follow the instructions here: https://classic.yarnpkg.com/en/docs/install#debian-stable
 
 ## Install Vizier Stack
 
@@ -73,7 +70,7 @@ See instructions [here](https://test-vizier-db.readthedocs.io/en/latest/install.
 ```
 $> git clone https://github.com/VizierDB/web-ui
 $> cd web-ui
-$> npm install
+$> yarn install
 ```
 
 Most UI configuration is in the file `public/env.js`.  The key thing to edit is the API URL, which should point at wherever the API server is being hosted.  The configuration listed above would place it here:
