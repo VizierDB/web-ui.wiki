@@ -40,7 +40,7 @@ Each Python cell starts with a `vizierdb` already loaded, which allows you to ac
 * `vizierdb.drop_dataset(ds_name)`: Hide the specified dataset from subsequent cells.
 * `vizierdb.export_module( x )`: Export a variable, class, or function.  The variable, class, or function will be visible in subsequent python cells. A dependency will be created to subsequent cells that reference the variable, class, or function, triggering re-execution if this cell is re-run.
 
-**Note on `export_module`**: Each python cell runs in a fresh interpreter.  As a result, unlike Jupyter, `export_module` is analogous to creating a library file that is `import`ed into all subsequent cells.  It is recommended that you not put expensive initialization code in the class, function, or variable definition, as this code will be run anew in every cell. 
+  **Note on `export_module`**: Each python cell runs in a fresh interpreter.  As a result, unlike Jupyter, `export_module` is analogous to creating a library file that is `import`ed into all subsequent cells.  It is recommended that you not put expensive initialization code in the class, function, or variable definition, as this code will be run anew in every cell. 
 
 
 ##### Dataset Handle Methods
