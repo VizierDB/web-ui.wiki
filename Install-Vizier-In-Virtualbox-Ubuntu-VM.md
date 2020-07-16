@@ -19,7 +19,6 @@ _by Kevin Lin &amp; Calvin Kyi_
     * [Installing Guest Additions](#installing-guest-additions)
     * [Installing pip3](#installing-pip3)
     * [Installing python3](#installing-python3)
-    * [Installing Yarn](#installing-yarn)
 - [Installing Vizier](#running-vizier)
 - [Other Tips](#other-tips)
 - [Credits](#credits)
