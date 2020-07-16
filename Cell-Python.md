@@ -1,6 +1,6 @@
 ## TL;DR
 
-Unlike Jupyter, **variables and imports from one cell are not available in later cells**.  To pass information from one cell to another, create a dataset or export a variable using the `vizierdb` module.
+Unlike Jupyter, **variables and imports from one cell are not available in later cells by default**.  To pass information from one cell to another, create a dataset or export a variable using the `vizierdb` object.
 
 # The Python Cell
 ## Python
@@ -65,4 +65,6 @@ These are the elements of `ds.columns`
 These are the elements of `ds.rows`.  **Note: ** changes to values (e.g., `set_value`) will not be persisted until you call `update_dataset` or `create_dataset` as described above.
 
 * `row.get_value( col_name )`: Retrieve the value of the specified column `col_name` on the row `row`.
+* `row[col_name]` or `row[col_index]`: Equivalent to calling `get_value`.
 * `row.set_value( col_name, value )`: Update the value of `col_name` on the row `row` to `row`
+* `row[col_name] = value`: Equivalent to calling `set_value`.
