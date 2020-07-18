@@ -46,8 +46,9 @@ Each Python cell starts with a `vizierdb` already loaded, which allows you to ac
 ##### Dataset Handle Methods
 **Note**: any methods that mutate the dataset (e.g., `insert_row` or `insert_column`) will not be persisted until you call `update_dataset` or `create_dataset` as described above.
 
-* `ds.rows`: All rows in the dataset `ds` (e.g., `for row in ds:rows:`; See Row Handle Methods below)
+* `ds.rows`: All rows in the dataset `ds` (e.g., `for row in ds:rows:`; See Row Handle Methods below).  
    * **Note**: `del ds.rows[index]` will remove the row at the specified index from the dataset`
+   * **Note**: This is a normal python array, you can access the cell at (i,j) by `ds.rows[i][j]`
 * `ds.columns`: All column specifications of a dataset `ds` (See Column Handle Methods below)
 * `ds.insert_row( values = [v1, v2, v3, ...], position = pos)`: Insert a new row into `ds` with column values `v1`, `v2`, `v3`, `...`.  Excess column values are ignored and unspecified column values (or an omitted `values` argument) are treated as `None`.  Optionally provide a (0-based) index `pos` to insert the row at.
 * `ds.insert_column( col_name, position = pos )`: Insert a new column into `ds` with the specified name at the specified position. 
