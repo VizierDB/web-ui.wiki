@@ -73,6 +73,7 @@ SELECT NAME,
                        (AGE < 1) OR (AGE > 120)
         ) AS AGE,
     CaveatIfNull(JOB) AS JOB
-FROM persons~~~
+FROM persons
+~~~
 
 [[screenshots/cell-SQL/persons-replace-caveate.png]]
