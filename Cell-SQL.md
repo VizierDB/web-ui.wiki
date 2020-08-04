@@ -64,7 +64,7 @@ FROM persons
 
 [[screenshots/cell-SQL/persons-cond-caveat.png]]
 
-Often, marking errors is an important, but only the first step in curating data. When cleaning data, it is common to repair the data based on reasonable, but heuristic, choices. Thus, data that gets modified by a cleaning operations just typically be caveated to record the fact that is was changed because of a particular cleaning step. For instance, we may replace `AGE` values that are below zero with `1` and age values larger than `120` with `120` and caveat the replaced values like this:
+Marking errors is an important, but only the first step in curating data and preparing it for analysis. Once errors have been detected and documented, e.g,. through Caveats in Vizier, the data needs to be repaired. Typically, insufficient information is available to determine what the correct repair is. For instance, in our example above we know that nobody can have a negative age and, thus, Alice's age can not be correct. However, we do not know her correct age. Thus, when repairing data one typically relies on reasonable, but heuristic, methods. For example, a common methods to repair outliers is to replace them with the median value of the column. For such heuristic methods it is important to document the choices made by the heuristic, because they may not be correct and may affect the results of analysis. In Vizier this can be achieved by caveating value to record the fact that is was changed because of a particular cleaning heuristic. For instance, we may replace `AGE` values that are below zero with `1` and age values larger than `120` with `120` and caveat the replaced values like this:
 
 ~~~sql
 SELECT NAME,
@@ -77,3 +77,7 @@ FROM persons
 ~~~
 
 [[screenshots/cell-SQL/persons-replace-caveate.png]]
+
+Note that as mentioned above, Vizier propagates such caveats automatically through operations. Thus, indicating to you when result depends on values that are caveated. Continuing with our example, let us count the number of people per age at the granularity of decades and plot the result. As shown below, Vizier has inferred that Alice and Bob could belong to any age group and, thus the counts for all age groups are uncertain. In plots, Vizier marks results that depend on caveated values by putting a small red dot besides the bar (point, line segment).
+
+[[screenshots/cell-SQL/persons-caveated-plot.png]]
