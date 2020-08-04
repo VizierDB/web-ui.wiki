@@ -20,14 +20,25 @@ Note that for some persons we do not know their job and some age values are obvi
 In Vizier, you can indicate as part of a SQL queries, which values should be caveated. For sake of the example, let's assume we want to get the names of persons, but know that names where manually entered by Bob who is unreliable. In SQL, we can retrieve the names of persons like this:
 
 ~~~sql
-SELECT name FROM persons;
+SELECT name
+FROM persons;
 ~~~
 
 To indicate the that values of the name attribute are untrustworthy, we can use the `Caveat` function to wrap the name attribute. The `Caveat` function returns its input unmodified, but marks it as Caveat. As shown below, Vizier indicates in the output of the queries that all names are caveated by showing them in red.
 
+~~~sql
+SELECT Caveat(NAME) AS NAME
+FROM persons;
+~~~
+
 [[screenshots/cell-SQL/persons-caveat.png]]
 
 If your query result will be used by somebody else (or by ourself in the future), it may be a good idea to record why we have caveated the names. In Vizier's SQL cell we can associated a message with each caveated value to document it.
+
+~~~sql
+SELECT Caveat(NAME,'The names where manually inserted by Bob who is unreliable') AS NAME
+FROM persons
+~~~
 
 [[screenshots/cell-SQL/persons-caveat-message.png]]
 
@@ -44,8 +55,26 @@ Often, only a subset of all values from a column are erroneous and should be cav
 
  Consider the application of these functions to mark errors in the `AGE` and `JOB` columns of our running example:
 
+~~~sql
+SELECT NAME,
+	CaveatIf(AGE,(AGE < 1 OR AGE > 120)) AS AGE,
+    CaveatIfNull(JOB) AS JOB
+FROM persons
+~~~
+
 [[screenshots/cell-SQL/persons-cond-caveat.png]]
 
 Often, marking errors is an important, but only the first step in curating data. When cleaning data, it is common to repair the data based on reasonable, but heuristic, choices. Thus, data that gets modified by a cleaning operations just typically be caveated to record the fact that is was changed because of a particular cleaning step. For instance, we may replace `AGE` values that are below zero with `1` and age values larger than `120` with `120` and caveat the replaced values like this:
+
+~~~sql
+SELECT NAME,
+	CaveatReplaceIf(
+        CaveatReplaceIf(AGE,1,(AGE < 1)),
+        120,
+	    AGE > 120
+        ) AS AGE,
+    CaveatIfNull(JOB) AS JOB
+FROM persons
+~~~
 
 [[screenshots/cell-SQL/persons-replace-caveate.png]]
