@@ -68,13 +68,11 @@ Often, marking errors is an important, but only the first step in curating data.
 
 ~~~sql
 SELECT NAME,
-	CaveatReplaceIf(
-        CaveatReplaceIf(AGE,1,(AGE < 1)),
-        120,
-	    AGE > 120
+       CaveatReplaceIf(AGE,
+                       CASE WHEN AGE < 1 THEN 1 ELSE 120 END,
+                       (AGE < 1) OR (AGE > 120)
         ) AS AGE,
     CaveatIfNull(JOB) AS JOB
-FROM persons
-~~~
+FROM persons~~~
 
 [[screenshots/cell-SQL/persons-replace-caveate.png]]
