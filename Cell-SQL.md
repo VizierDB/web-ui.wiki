@@ -8,7 +8,7 @@ Vizier supports most SQL92 features except:
  - No `EXISTS`, `IN`, or single-valued expression queries
  - No Window queries
 
-Any existing dataset available in Vizier can be referenced in a `FROM` clause.  All [SparkSQL functions](https://spark.apache.org/docs/2.4.0/api/sql/index.html), scalar and aggregate, are supported.
+Any existing dataset available in Vizier can be referenced in a `FROM` clause.  All [SparkSQL functions](https://spark.apache.org/docs/2.4.0/api/sql/index.html), scalar and aggregate, are supported.  [GeoJson](https://datasystemslab.github.io/GeoSpark/) operations are also supported.
 
 ## Controlling Caveats
 
