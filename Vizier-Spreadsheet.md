@@ -3,6 +3,11 @@
 
 The Vizier Spreadsheet allows you to interact with data frames directly.  To enter spreadsheet mode, select a dataset from the top menu, or use the "download" pop-up to edit a specific version of the spreadsheet.  Once in spreadsheet mode, you can directly manipulate the spreadsheet.
 
+![](https://vizierdb.info/assets/screenshots/Header-Bar-Dataset.png)
+![](https://vizierdb.info/assets/screenshots/Download-Edit-As-Spreadsheet.png)
+
+
+
 Things that you can do in spreadsheet mode:
 - Edit cell contents.  Click on any cell to edit it.
     - **Formula Support**: Limited support for formulas is available.  A cell update that starts with the '`=`' character will be interpreted as a formula (after dropping the '`=`' character).  Formulas can refer to other columns *in the same row* by column name, or use [SparkSQL Functions](https://spark.apache.org/docs/2.3.0/api/sql/index.html).  Otherwise, formatting is similar to [SparkSQL](https://spark.apache.org/docs/latest/sql-ref.html).
