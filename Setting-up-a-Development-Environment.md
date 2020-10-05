@@ -105,50 +105,10 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-Instructions on configuring Vizier-API can be found [here](https://github.com/VizierDB/web-api-async/blob/master/doc/configuration.md).  Configuration is done through environment variables, so the easiest thing to do is create a launcher script such as the one below.  This will need some massaging if you want to put your development server behind a proxy.
-
-For that create a script in the `web-api-async` main folder with the content shown below, e.g., call it `vizier.sh`.
-
-```sh
-#!/bin/bash
-
-#
-# For instructions on configuring this script, see
-# https://github.com/VizierDB/web-api-async/blob/master/doc/configuration.md
-#
-
-export VIZIERSERVER_ENGINE="MIMIR"
-export VIZIERSERVER_NAME="Vizier"
-export VIZIERSERVER_BASE_URL="http://localhost"
-export VIZIERSERVER_SERVER_PORT="5000"
-export VIZIERSERVER_SERVER_LOCAL_PORT="5000"
-export VIZIERSERVER_MAX_UPLOAD_SIZE="16777216"
-export VIZIERSERVER_DEBUG="True"
-export VIZIERENGINE_DATA_DIR="./vizier"
-export VIZIERSERVER_PACKAGE_PATH="./resources/packages/common:./resources/packages/mimir"
-export VIZIERSERVER_PROCESSOR_PATH="./resources/processors/common:./resources/processors/mimir"
-export VIZIERSERVER_APP_PATH="/vizier-db/api/v1"
-
-# The following line assumes web-ui is in the same directory as web-api-async
-export WEB_UI_STATIC_FILES=`pwd`"/web-ui/build/"
-
-if [ ! -d $WEB_UI_STATIC_FILES ]; then
-    echo "Did not find static web pages from Vizier web-ui at ${WEB_UI_STATIC_FILES}"
-    exit 1
-fi
-
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
-if command -v pyenv 1>/dev/null 2>&1; then
-  eval "$(pyenv init -)"
-fi
-
-
-cd $(dirname $0)
-FLASK_APP=vizier.wsgi:app flask run
+To start vizier in development mode, make sure that `mimir-api`, `web-ui`, and `web-api-async` are all in the same directory, and run the following from the `web-api-async` directory.
 ```
-
-This script, when run with `./vizier.sh` from the `web-api-async` folder will start an API server on port `5000`.  You can test to see that the server is running with:
+$> ./tools/vizier devmimir devui
+```
 
 ```sh
 curl http://localhost:5000
