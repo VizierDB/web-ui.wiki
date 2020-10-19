@@ -1,6 +1,6 @@
 ## Setup
 
-These instructions were tested on Linux Mint 19, and should be viable for any ubuntu/debian based distribution of Linux.
+These instructions were tested on Linux Mint 19, Debian Bullseye, and Ubuntu 20.04 LTS, and should be viable for any ubuntu/debian based distribution of Linux.
 
 <!-- #### Install Java -->
 
@@ -12,8 +12,9 @@ These instructions were tested on Linux Mint 19, and should be viable for any ub
 
 #### Install pyenv and python3
 
-See instructions [here](https://github.com/pyenv/pyenv)
+See instructions [here](https://github.com/pyenv/pyenv), plus installing libraries for bd2, sqlite3, and readline.
 ```sh
+sudo apt install libbz2-dev libsqlite3-dev libreadline-dev
 git clone https://github.com/pyenv/pyenv.git ~/.pyenv
 echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
 echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
