@@ -1,8 +1,5 @@
 ## Install Prerequisites
 
-### Docker
-See instructions [here](https://github.com/VizierDB/docker-desktop/blob/master/README.md)
-
 ### Ubuntu
 
 ```
@@ -40,10 +37,18 @@ $> python get-pip.py
 
 ## Install Vizier
 
+#### Using [coursier](https://get-coursier.io/)
 ```
-$> pip3 install --user vizier-webapi
+$> coursier install vizier --channel https://vizierdb.info/coursier.json
 ```
 You may need to add your user bin directory (typically `~/.local/bin`) to your `PATH` environment variable
+
+#### Bootstrap
+```
+$> wget https://maven.mimirdb.info/info/vizierdb/vizier
+$> chmod +x vizier
+$> mv vizier [your favourite bin directory]
+```
 
 ## Run
 ```
@@ -56,7 +61,7 @@ $> vizier
 
 #### How do I uninstall Vizier?
 ```
-$> pip3 uninstall vizier-webapi
+$> coursier uninstall vizier
 $> rm -r ~/.cache/coursier
 ```
 
