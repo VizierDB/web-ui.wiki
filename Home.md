@@ -3,6 +3,7 @@
 1. [Install Vizier Desktop](Desktop-Install)
 2. [Getting Started](Getting-Started)
 3. [Basic Concepts](Vizier-Concepts)
+   * [Vizier Overview](Vizier-Overview)
    * [... if you're coming from Jupyter](Migrating-from-Jupyter)
 4. [The Vizier Spreadsheet](Vizier-Spreadsheet)
 5. Using Vizier Cells
