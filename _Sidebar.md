@@ -24,4 +24,5 @@
 * [Sample](Cell-Sampling)
 
 ### Developer Guide
+* [Vizier Architecture](Vizier-Architecture)
 * [Creating New Cells](DevGuide-Cells)
