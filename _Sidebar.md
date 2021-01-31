@@ -5,7 +5,7 @@
 ### Getting Started
 * [Install Vizier Desktop](Desktop-Install)
 * [Tutorial](Getting-Started)
-* [Diffs from Jupyter](Migrating-from-Jupyter)
+* [Vizier for Jupyter Users](Migrating-from-Jupyter)
 
 ### How To
 * [Get Data Into Vizier](Howto-LoadingData)
