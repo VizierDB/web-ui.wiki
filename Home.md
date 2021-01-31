@@ -10,13 +10,6 @@ A few distinguishing features:
 * Vizier has a history: Every edit you make is recorded in Vizier's history.  Go back to an earlier version to see what you had there, or create a branch to make changes.
 * Vizier's dataset stabilizer: Vizier's [Dataset Stabilizer lens](Cell-Lenses#dataset-stabilizer-lens) can record statistics about a dataset and warn you if they change.
 
-
- Use it like you would J
-and benefit by making sure that your workflows are reproducible and fully 
-
-* Specify a multi-stage data-transformation step-by-step 
-
-
 ## VizierDB Documentation
 
 1. [Install Vizier Desktop](Desktop-Install)
