@@ -1,16 +1,16 @@
-This tutorial will get you started with Vizier by creating a simple demonstration notebook.  It assumes that you have [installed Vizier Desktop already](Desktop-Install).  
+This tutorial will get you started with Vizier by creating a simple demonstration notebook.  It assumes that you have [installed Vizier Desktop already](Desktop-Install).
 
 ### First Steps
 
-Launch Vizier from the command line 
+Launch Vizier from the command line
 ```
 $> vizier
 ```
 Vizier usually takes a few seconds to start up.  Also, the first time you launch Vizier, it will take a minute or two to download supplemental files that it needs to run.  This will only happen the very first time you run it (and possibly after upgrades).  Eventually you should see something like the following printed out:
 ```
 Vizier is up and running:
-    - Access the Vizier ui in your browser at: 
- 
+    - Access the Vizier ui in your browser at:
+
     http://localhost:5000/vizier-db/api/v1/web-ui/vizier-db
 ```
 Open the URL you see in your favorite web browser (Vizier gets tested on Chrome and Firefox, if you have problems with any other browser, [report it](https://github.com/VizierDB/web-ui/issues) so we can fix it).  If everything worked, you should see the following.
@@ -29,15 +29,19 @@ Let's get acquainted with the Vizier interface.  In the *top bar* are several me
 
 There are also two menus that will appear later in the tutorial.  In the upper right you should see a message telling you that you're working on the Default branch.  The clock icon and link icon are shortcuts to branching functions in Vizier.  We'll get back to those in a bit.
 
+### Cells
+
+Notebooks are made of cells, each representing one step in a larger analytics workflow.  If you've used other notebooks like Jupyter, these should be familiar.  One major difference in Vizier is that there are many different types of cells or "modules", for you to choose from. Once you have finished this tutorial we recommend you to read the [Vizier overview](Vizier-Overview) which goes a bit more into detail about the GUI elements that allow you to manipulate cells.
+
 ### Loading a Dataset
 
-Notebooks are made of cells, each representing one step in a larger analytics workflow.  If you've used other notebooks like Jupyter, these should be familiar.  One major difference in Vizier is that there are many different types of cells or "modules", for you to choose from.  Go ahead and **click the (+) symbol** to create a new cell and **pick Load Dataset module**.  You should see a screen like this.
+Go ahead and **click the (+) symbol** to create a new cell and **pick Load Dataset module**.  You should see a screen like this.
 
 ![](https://vizierdb.info/assets/screenshots/LoadDataset.png)
 
 While there's nothing stopping you from using Python or Scala to get data into Vizier, Load Dataset cells make things easier.  Let's start with the interface.  At the top, you give the dataset a name that you'll use to refer to it later in notebook.  You can drag a file onto the cell to upload it, or provide a URL to load data from.  For more details, consult the [`LOAD DATASET` cell documentation](Cell-LoadDataset).
 
-For now, we're going to load a dataset from the NYS Open Data Portal.  For this example, we'll be using the 2019 [Deer Tick Surveilance Dataset](https://health.data.ny.gov/Health/Deer-Tick-Surveillance-Nymphs-May-to-Sept-excludin/kibp-u2ip/data). The NYS open data portal provides a convenient CSV download link: 
+For now, we're going to load a dataset from the NYS Open Data Portal.  For this example, we'll be using the 2019 [Deer Tick Surveilance Dataset](https://health.data.ny.gov/Health/Deer-Tick-Surveillance-Nymphs-May-to-Sept-excludin/kibp-u2ip/data). The NYS open data portal provides a convenient CSV download link:
 
 ```
 https://health.data.ny.gov/api/views/kibp-u2ip/rows.csv?accessType=DOWNLOAD
@@ -68,13 +72,13 @@ As we add cells, the dataset view is a great way see what a dataset looks like b
 
 ![](https://vizierdb.info/assets/screenshots/Spreadsheet.png)
 
-This is Vizier's spreadsheet view.  In addition to viewing the data here, you can also edit it.  We're going to be working with the B_BURGDORFERI column, and you might note that this column is missing some values.  That's because these values are given as a percentage of the `TOTAL_TESTED` column, and on those rows there's a 0 in `TOTAL_TESTED`.  That makes sense for the dataset, but we want to treat those values as being 0s.  Go ahead and **replace all of the missing B_BURGDORFERI values with 0s**.  
+This is Vizier's spreadsheet view.  In addition to viewing the data here, you can also edit it.  We're going to be working with the B_BURGDORFERI column, and you might note that this column is missing some values.  That's because these values are given as a percentage of the `TOTAL_TESTED` column, and on those rows there's a 0 in `TOTAL_TESTED`.  That makes sense for the dataset, but we want to treat those values as being 0s.  Go ahead and **replace all of the missing B_BURGDORFERI values with 0s**.
 
-Now go back to the top bar and **click on Notebook** to get back to the notebook view.  You should see a bunch of "Update Cell" entries.  
+Now go back to the top bar and **click on Notebook** to get back to the notebook view.  You should see a bunch of "Update Cell" entries.
 
-![](https://vizierdb.info/assets/screenshots/GettingStarted/UpdateCell.png) 
+![](https://vizierdb.info/assets/screenshots/GettingStarted/UpdateCell.png)
 
-Every time you make a change in the spreadsheet, it gets added to the notebook as part of a Vizier "Vizual Script" Cell.   This lets you keep track of everything you've done.  If you make a mistake, you can always delete any edit you make in the spreadsheet.  By default, Vizual collapses Vizual script cells together to make your notebook easier to read.  You can reveal the cells by clicking on them, or by going into the *Settings* menu.  
+Every time you make a change in the spreadsheet, it gets added to the notebook as part of a Vizier "Vizual Script" Cell.   This lets you keep track of everything you've done.  If you make a mistake, you can always delete any edit you make in the spreadsheet.  By default, Vizual collapses Vizual script cells together to make your notebook easier to read.  You can reveal the cells by clicking on them, or by going into the *Settings* menu.
 
 ### SQL Cells
 
@@ -84,21 +88,21 @@ Another way you can interact with data is through SQL.  If you aren't familiar w
 SELECT * FROM ticks WHERE COUNTY = 'Albany'
 ```
 
-**name the output dataset `albany`** and **hit the green submit button**.  
+**name the output dataset `albany`** and **hit the green submit button**.
 
-![](https://vizierdb.info/assets/screenshots/GettingStarted/SQLCell.png) 
+![](https://vizierdb.info/assets/screenshots/GettingStarted/SQLCell.png)
 
 Vizier will think for a bit and you'll have a new dataset called `albany`.  You can take a look at that through the result tab.  You can find out more in the [SQL Cell Documentation](Cell-SQL).
 
 ### Plot Cells
 
-Let's see how `B_BURGDORFERI` rates have changed over time.  **Click the + button and create a new _Plot_ cell**.  
+Let's see how `B_BURGDORFERI` rates have changed over time.  **Click the + button and create a new _Plot_ cell**.
 
-![](https://vizierdb.info/assets/screenshots/GettingStarted/Plot.png) 
+![](https://vizierdb.info/assets/screenshots/GettingStarted/Plot.png)
 
 **Name the chart `albany`, pick `B_BURGDORFERI` as the data series column, pick `YEAR` as the X-axis, and pick __Line Chart__**.  Then **hit the green submit button**.  As a shortcut, you can always click control-enter while edtiting any cell to run it instead.
 
-![](https://vizierdb.info/assets/screenshots/GettingStarted/PlotResult.png) 
+![](https://vizierdb.info/assets/screenshots/GettingStarted/PlotResult.png)
 
 You can find out more in the [Plot Cell Documentation](Cell-Plot)
 
@@ -106,11 +110,11 @@ You can find out more in the [Plot Cell Documentation](Cell-Plot)
 
 Sometimes you need more than just a simple line plot or histogram.  For this, we can use [Python](https://www.python.org/) cells.  Vizier Desktop uses your system's Python version, so any libraries you've already installed (e.g., using [Pip](https://pypi.org/project/pip/)) will be available.  For creating plots, Vizier integrates the [Bokeh visualization library](https://bokeh.org/).  **Click the + button and create a new _Python Script_ cell**
 
-![](https://vizierdb.info/assets/screenshots/GettingStarted/EmptyPythonCell.png) 
+![](https://vizierdb.info/assets/screenshots/GettingStarted/EmptyPythonCell.png)
 
 Vizier pre-loads the `vizierdb` module, which lets you interact with Vizier datasets.  **Click the _Show Code Examples_ button** and a list of examples of how you can use the `vizierdb` module will appear.  Click any example to append the appropriate code snippet to your cell.
 
-![](https://vizierdb.info/assets/screenshots/GettingStarted/PythonCodeExamples.png) 
+![](https://vizierdb.info/assets/screenshots/GettingStarted/PythonCodeExamples.png)
 
 Let's start by re-creating the Albany B. Burgdorferi plot.  Click **Get Dataset** and then **Output Plot (Bokeh)**.  In the resulting code template, replace...
 * ...`unique-ds-name` on line 2 with `albany`
@@ -121,7 +125,7 @@ Click the *green submit button* and you'll see the same plot you saw before but 
 * On line 2, `ds = vizierdb.get_dataset('albany')` gets us a copy of the dataset.
 * On line 9, `figure` is a Bokeh command that [creates a figure](https://docs.bokeh.org/en/latest/docs/reference/plotting.html#bokeh-plotting).  This function can takes a number of parameters including the plot's title, x/y axis labels, and other general configuration options.
 * On line 13, `ds.to_bokeh` is a function on Vizier datasets that transforms the dataset into a Bokeh-friendly format.  The entire dataset is converted, although be aware that for Bokeh, column names are _case-sensitive_.
-* On line 10, the `plot.line` function [draws the line](https://docs.bokeh.org/en/latest/docs/reference/plotting.html#bokeh.plotting.figure.Figure.line).  
+* On line 10, the `plot.line` function [draws the line](https://docs.bokeh.org/en/latest/docs/reference/plotting.html#bokeh.plotting.figure.Figure.line).
 * Finally, on line 15, the `show` function actually displays the plot.  Bokeh is pre-configured by Vizier to output directly into the notebook.
 
 Next, let's plot lines for all counties.  We'll start by getting a list of counties.  **Click the + button to create a new _Python Script_ cell.** and then **add the following code**:
@@ -137,7 +141,7 @@ for county in counties:
 ```
 A list of counties will pop up!  Let's draw a line for each county.
 
-![](https://vizierdb.info/assets/screenshots/GettingStarted/PythonResults.png) 
+![](https://vizierdb.info/assets/screenshots/GettingStarted/PythonResults.png)
 
 
 Now **modify this cell, replacing it with the following**
@@ -158,12 +162,12 @@ plot = figure(title = "B Bergdorferi By County")
 
 for county, idx in zip(counties, range(0, len(counties))):
     view = CDSView(
-      source = source, 
+      source = source,
       filters = [ GroupFilter(column_name = 'COUNTY', group = county) ]
     )
     plot.line(
-      x = 'YEAR', 
-      y = 'B_BURGDORFERI', 
+      x = 'YEAR',
+      y = 'B_BURGDORFERI',
       source = ds.to_bokeh(),
       view = view,
       legend = county,
@@ -171,7 +175,7 @@ for county, idx in zip(counties, range(0, len(counties))):
     )
 show(plot)
 ```
-Again, **click the green Submit button** or **hit ctrl-return** and the plot will appear.  This version of the script iterates over each county and plots the corresponding set of rows from the data using Bokeh's [GroupFilter](https://bokeh.pydata.org/en/latest/docs/user_guide/data.html#filtering-data).  
+Again, **click the green Submit button** or **hit ctrl-return** and the plot will appear.  This version of the script iterates over each county and plots the corresponding set of rows from the data using Bokeh's [GroupFilter](https://bokeh.pydata.org/en/latest/docs/user_guide/data.html#filtering-data).
 
 To find out more about plotting in python cells you can consult [The Bokeh Documentation](https://docs.bokeh.org/en/latest/docs/user_guide.html).  To find out more about using Python cells, consult the [Python Cell Documentation](Cell-Python).
 
