@@ -1,5 +1,5 @@
 <center>
-<img src="https://vizierdb.info/assets/graphics/vizier.svg" height=150 width=150 />
+<a href="../"><img src="https://vizierdb.info/assets/graphics/vizier.svg" height=150 width=150 /></a>
 </center>
 
 ### Getting Started
