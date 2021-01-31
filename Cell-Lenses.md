@@ -2,6 +2,15 @@
 
 Lenses are small data manipulation widgets that automate common data transformations.
 
+### Dataset Stabilizer Lens
+
+Be warned when your dataset changes.
+
+* **Dataset** [dataset]: The dataset to stabilize
+* **Reset** [checkbox]: Recompute dataset statistics
+
+The first time you run this cell, it will record some basic statistics about the input dataset (what we call 'facets'), including typical values, null frequencies, and more.  If these statistics change, the lens will apply caveats to the dataset.
+
 ### Comment Lens
 
 Annotate cells or rows with comments.
