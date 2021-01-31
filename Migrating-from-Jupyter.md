@@ -25,3 +25,17 @@ Unlike Jupyter, where you treat the entire notebook as one big script run in a s
 First and foremost, it makes dependency tracking feasible.  Every time you call one of the `vizierdb` dataset accessors, Vizier records the dataset you got, created, or updated.   This means Vizier knows which cells your python cell depends on, and can figure out which cells depend on your cell, and can avoid re-executing your cell when possible.
 
 Another benefit of going through accessors, is that it makes it easier to translate artifacts between different languages.  This is what powers Vizier's polyglot features: A dataset created by SQL can be accessed by Python, and when Python creates a dataset, R cells can access it without problem.
+
+## Artifacts are Immutable; Artifact References are not
+
+In contrast to state-based notebooks like Jupyter, artifacts produced by cells (e.g., datasets) in Vizier are immutable: Once created, they exist in perpetuity as-is.  Vizier creates the illusion of mutability by allowing names to be updated to point to new **versions** of the artifact.  
+
+#### What this means for you
+
+When you update a dataset (e.g., in a SQL or python cell), what you're actually doing under the hood is creating a new immutable dataset, and updating the name to point to the new dataset.  This means a few things.  First, there's no need to manually cache datasets, since datasets (and other artifacts) are automatically cached **by default**.  Vizier does have a "Clone dataset" cell type.  This cell always executes almost immediately, because it doesn't need to copy the dataset.  It just creates a new name for the same dataset!
+
+Second, it means that you can always go back to an earlier version of the dataset.  You can always review a dataset as it was earlier in the notebook and compare it against a later version of the dataset.
+
+#### Why 
+
+We see this as a strictly good thing.
