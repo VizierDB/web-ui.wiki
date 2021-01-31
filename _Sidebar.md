@@ -8,7 +8,7 @@
 * [Diffs from Jupyter](Migrating-from-Jupyter)
 
 ### How To
-* [Get Data Into Vizier](Howto-Loading Data)
+* [Get Data Into Vizier](Howto-LoadingData)
 
 ### Basic Concepts
 * [Vizier Overview](Vizier-Overview)
