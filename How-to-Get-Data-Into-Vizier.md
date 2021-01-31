@@ -53,7 +53,7 @@ ds.insert_column('column2')
 # With the variable 'source' containing a list of rows...
 # ... where each row is an array in the order of the columns above.
 for row in source:
-    ds.insert_row('row')
+    ds.insert_row(row)
 
 ds.save('my_dataset')
 ```
