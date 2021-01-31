@@ -1,25 +1,27 @@
-<img src="https://vizierdb.info/assets/graphics/vizier.svg" height=200 width=200 />
+<center>
+<img src="https://vizierdb.info/assets/graphics/vizier.svg" height=150 width=150 />
+</center>
 
 ### Getting Started
-[Install Vizier Desktop](Desktop-Install)
-[Tutorial](Getting-Started)
-[Diffs from Jupyter](Migrating-from-Jupyter)
+* [Install Vizier Desktop](Desktop-Install)
+* [Tutorial](Getting-Started)
+* [Diffs from Jupyter](Migrating-from-Jupyter)
 
 ### How To
-[Get Data Into Vizier](Howto-Loading Data)
+* [Get Data Into Vizier](Howto-Loading Data)
 
 ### Basic Concepts
-[Vizier Overview](Vizier-Overview)
-[Terms, Concepts](Vizier-Concepts)
-[The Vizier Spreadsheet](Vizier-Spreadsheet)
+* [Vizier Overview](Vizier-Overview)
+* [Terms, Concepts](Vizier-Concepts)
+* [The Vizier Spreadsheet](Vizier-Spreadsheet)
 
 ### Cell Documentation
-[Load Dataset](Cell-LoadDataset)
-[Python](Cell-Python)
-[SQL](Cell-SQL)
-[Plot](Cell-Plot)
-[Lens](Cell-Lenses)
-[Sample](Cell-Sampling)
+* [Load Dataset](Cell-LoadDataset)
+* [Python](Cell-Python)
+* [SQL](Cell-SQL)
+* [Plot](Cell-Plot)
+* [Lens](Cell-Lenses)
+* [Sample](Cell-Sampling)
 
 ### Developer Guide
-[Creating New Cells](DevGuide-Cells)
+* [Creating New Cells](DevGuide-Cells)
