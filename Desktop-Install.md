@@ -43,7 +43,7 @@ $> coursier install vizier --channel https://vizierdb.info/coursier.json
 ```
 You may need to add your user bin directory (typically `~/.local/bin`) to your `PATH` environment variable
 
-#### Bootstrap
+#### Or using Bootstrap
 ```
 $> wget https://maven.mimirdb.info/info/vizierdb/vizier
 $> chmod +x vizier
